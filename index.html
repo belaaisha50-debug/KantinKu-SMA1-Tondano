@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KantinKu | SMA Negeri 1 Tondano</title>
+<style>
+:root{--green:#147653;--dark:#105b40;--mint:#eaf5ef;--ink:#183b2e;--muted:#65766d;--line:#dce8e1;--bg:#f6faf7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 2px 14px #173d2b12;padding:14px max(16px,calc((100% - 1000px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px}.brand-icon{font-size:30px}.brand strong{display:block;font-size:22px}.brand small{display:block;color:var(--muted);font-weight:600}
+nav{display:flex;gap:8px}.nav-btn,.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:800}.nav-btn{border-radius:30px;background:var(--mint);color:var(--green)}.nav-btn.active,.btn.primary{background:var(--green);color:#fff}.btn.secondary{background:var(--mint);color:var(--green)}.count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;margin-left:4px;border-radius:20px;background:#fff;color:var(--green)}
+main{max-width:1000px;margin:auto;padding:22px 16px 45px}.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(115deg,#e5f4eb,#f4fbf6);border-radius:22px;padding:30px;margin-bottom:30px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:800;margin:0 0 8px}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 12px}.hero p:last-child{color:var(--muted);margin:0}.hero-art{font-size:clamp(40px,8vw,65px)}
+.heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:24px 0 18px}.heading h2{margin:0;font-size:28px}.search{padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;min-width:230px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card,.panel,.cart-row,.success{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}.food{height:105px;display:grid;place-items:center;background:var(--mint);border-radius:13px;font-size:50px;margin-bottom:12px}.card h3{margin:0 0 4px}.desc{font-size:13px;color:var(--muted);min-height:40px;margin:0 0 12px}.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}.price{font-weight:800;color:var(--green);font-size:18px}
+.view{display:none}.view.active{display:block}.cart-list{display:grid;gap:12px}.cart-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.cart-row h3{margin:0}.cart-row p{margin:3px 0 0;color:var(--green);font-weight:700}.quantity{display:flex;align-items:center;gap:9px}.quantity button{border:0;border-radius:9px;background:var(--mint);color:var(--green);font-weight:800;min-width:36px;height:36px}.quantity .remove{background:#fff0ee;color:#a33b35;padding:0 10px}
+.summary{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px}.total{display:flex;justify-content:space-between;align-items:center;font-size:19px;margin:10px 0}.total strong{font-size:22px;color:var(--green)}.full{width:100%;margin-top:12px}.empty{padding:25px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:16px}
+.checkout{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.panel label{display:block;font-weight:700;margin-bottom:14px}.panel input,.panel select,.panel textarea{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink)}.message{min-height:24px;font-weight:700;color:#a33b35}.message.ok{color:var(--green)}.note{font-size:12px;color:var(--muted)}.success{max-width:560px;margin:30px auto;text-align:center;padding:32px}.check{margin:auto auto 12px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--green);font-size:32px;font-weight:900}.success h2{margin:0 0 8px;font-size:30px}footer{text-align:center;background:#fff;padding:23px;color:var(--muted);font-size:13px}
+@media(max-width:720px){header{align-items:flex-start;flex-direction:column}.main-nav{width:100%}.nav-btn{flex:1}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.checkout{grid-template-columns:1fr}.hero{padding:23px}.hero-art{font-size:36px}}
+@media(max-width:460px){main{padding:16px 12px 32px}.grid{grid-template-columns:1fr}.heading{align-items:stretch;flex-direction:column}.search{width:100%;min-width:0}.hero-art{display:none}.cart-row{align-items:flex-start;flex-direction:column}.quantity{width:100%;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="brand-icon">🍽️</span><span><strong>KantinKu</strong><small>SMA Negeri 1 Tondano</small></span></div>
+  <nav aria-label="Navigasi utama">
+    <button class="nav-btn active" type="button" data-view="catalog">Menu</button>
+    <button class="nav-btn" type="button" data-view="cart">Keranjang <span class="count" id="cart-count">0</span></button>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div><p class="eyebrow">KANTIN SEKOLAH DIGITAL</p><h1>Isi energi,<br>lanjut semangat belajar!</h1><p>Pilih menu favoritmu dan buat pesanan dengan mudah.</p></div>
+    <div class="hero-art" aria-hidden="true">🥗 🍜 🧋</div>
+  </section>
+
+  <section id="catalog-view" class="view active">
+    <div class="heading"><div><p class="eyebrow">PILIHAN HARI INI</p><h2>Menu kantin</h2></div><input class="search" id="search" type="search" placeholder="Cari makanan..." aria-label="Cari menu"></div>
+    <div id="menu-grid" class="grid"></div>
+  </section>
+
+  <section id="cart-view" class="view">
+    <div class="heading"><div><p class="eyebrow">PESANANMU</p><h2>Keranjang</h2></div></div>
+    <div id="cart-items" class="cart-list"></div>
+    <p id="empty-cart" class="empty">Keranjang masih kosong. Silakan pilih menu terlebih dahulu.</p>
+    <div id="cart-summary" class="summary" hidden><div class="total"><span>Total pesanan</span><strong id="cart-total">Rp0</strong></div><button id="checkout-button" class="btn primary full" type="button">Lanjut pemesanan</button></div>
+  </section>
+
+  <section id="checkout-view" class="view">
+    <div class="heading"><div><p class="eyebrow">LANGKAH TERAKHIR</p><h2>Formulir pemesanan</h2></div></div>
+    <div class="checkout">
+      <div class="panel">
+        <label>Nama pemesan<input id="customer-name" type="text" minlength="2" placeholder="Masukkan nama pemesan" autocomplete="name"></label>
+        <label>Metode pengambilan<select id="pickup"><option value="">Pilih metode</option><option>Ambil di kantin</option><option>Pesan saat istirahat</option></select></label>
+        <label>Catatan (opsional)<textarea id="order-note" rows="3" placeholder="Contoh: jangan pedas"></textarea></label>
+        <p id="form-message" class="message" role="status" aria-live="polite"></p>
+        <button id="send-order" class="btn primary full" type="button">Kirim pesanan simulasi</button>
+        <button id="back-cart" class="btn secondary full" type="button">Kembali ke keranjang</button>
+      </div>
+      <aside class="panel"><h3>Ringkasan pesanan</h3><div id="checkout-items"></div><div class="total"><span>Total</span><strong id="checkout-total">Rp0</strong></div><p class="note">Ini merupakan simulasi pemesanan untuk keperluan tugas. Tidak ada pembayaran atau transaksi nyata.</p></aside>
+    </div>
+  </section>
+
+  <section id="success-view" class="view">
+    <div class="success"><div class="check">✓</div><p class="eyebrow">PESANAN TERCATAT</p><h2>Terima kasih!</h2><p id="success-message">Pesanan simulasi berhasil dikirim.</p><button id="new-order" class="btn primary" type="button">Buat pesanan baru</button></div>
+  </section>
+</main>
+<footer><strong>KantinKu</strong> · Prototype E-Business Front-End<br>Data menu dan pesanan merupakan simulasi.</footer>
+
+<script>
+(function(){
+  "use strict";
+  const products=[
+    {id:1,name:"Nasi Goreng",description:"Nasi goreng sederhana, cocok untuk makan siang.",price:15000,emoji:"🍳"},
+    {id:2,name:"Mie Goreng",description:"Mie goreng dengan sayuran.",price:12000,emoji:"🍜"},
+    {id:3,name:"Roti Cokelat",description:"Roti lembut dengan isian cokelat.",price:8000,emoji:"🥪"},
+    {id:4,name:"Bakso",description:"Bakso kuah hangat.",price:13000,emoji:"🍲"},
+    {id:5,name:"Pisang Goreng",description:"Camilan pisang goreng.",price:7000,emoji:"🍌"},
+    {id:6,name:"Es Teh",description:"Minuman teh dingin menyegarkan.",price:5000,emoji:"🧋"}
+  ];
+  let cart={};
+  const el=id=>document.getElementById(id);
+  const money=n=>"Rp"+n.toLocaleString("id-ID");
+  const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+  const total=()=>products.reduce((sum,p)=>sum+p.price*(cart[p.id]||0),0);
+  function show(name){
+    document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+    el(name+"-view").classList.add("active");
+    document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
+    window.scrollTo(0,0);
+  }
+  function renderMenu(term=""){
+    const list=products.filter(p=>p.name.toLowerCase().includes(term.toLowerCase()));
+    const grid=el("menu-grid"); grid.innerHTML="";
+    if(!list.length){grid.innerHTML='<p class="empty">Menu tidak ditemukan.</p>';return;}
+    list.forEach(p=>{
+      const card=document.createElement("article");card.className="card";
+      card.innerHTML='<div class="food"></div><h3></h3><p class="desc"></p><div class="card-bottom"><span class="price"></span><button class="btn primary" type="button">Tambah</button></div>';
+      card.querySelector(".food").textContent=p.emoji;card.querySelector("h3").textContent=p.name;
+      card.querySelector(".desc").textContent=p.description;card.querySelector(".price").textContent=money(p.price);
+      card.querySelector("button").addEventListener("click",()=>{cart[p.id]=(cart[p.id]||0)+1;refresh();card.querySelector("button").textContent="Ditambahkan ✓";});
+      grid.appendChild(card);
+    });
+  }
+  function renderCart(){
+    el("cart-count").textContent=count();
+    const host=el("cart-items");host.innerHTML="";
+    const entries=products.filter(p=>cart[p.id]);
+    el("empty-cart").hidden=entries.length>0;
+    el("cart-summary").hidden=entries.length===0;
+    entries.forEach(p=>{
+      const row=document.createElement("article");row.className="cart-row";
+      const info=document.createElement("div");const h=document.createElement("h3");h.textContent=p.emoji+" "+p.name;
+      const price=document.createElement("p");price.textContent=money(p.price)+" × "+cart[p.id];info.append(h,price);
+      const controls=document.createElement("div");controls.className="quantity";
+      const minus=document.createElement("button");minus.type="button";minus.textContent="−";minus.setAttribute("aria-label","Kurangi");
+      const qty=document.createElement("strong");qty.textContent=cart[p.id];
+      const plus=document.createElement("button");plus.type="button";plus.textContent="+";
+      const remove=document.createElement("button");remove.type="button";remove.className="remove";remove.textContent="Hapus";
+      minus.addEventListener("click",()=>{cart[p.id]--;if(cart[p.id]<=0)delete cart[p.id];refresh();});
+      plus.addEventListener("click",()=>{cart[p.id]++;refresh();});
+      remove.addEventListener("click",()=>{delete cart[p.id];refresh();});
+      controls.append(minus,qty,plus,remove);row.append(info,controls);host.appendChild(row);
+    });
+    el("cart-total").textContent=money(total());
+  }
+  function renderSummary(){
+    const host=el("checkout-items");host.innerHTML="";
+    products.filter(p=>cart[p.id]).forEach(p=>{const line=document.createElement("p");line.textContent=p.name+" × "+cart[p.id]+" — "+money(p.price*cart[p.id]);host.appendChild(line);});
+    el("checkout-total").textContent=money(total());
+  }
+  function refresh(){renderCart();renderSummary();}
+  function checkout(){
+    if(!count()){show("catalog");window.alert("Keranjang masih kosong. Silakan pilih menu terlebih dahulu.");return;}
+    el("form-message").textContent="";el("form-message").className="message";renderSummary();show("checkout");
+  }
+  document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
+  el("search").addEventListener("input",e=>renderMenu(e.target.value));
+  el("checkout-button").addEventListener("click",checkout);
+  el("back-cart").addEventListener("click",()=>show("cart"));
+  el("send-order").addEventListener("click",function(){
+    const name=el("customer-name").value.trim(),pickup=el("pickup").value,note=el("order-note").value.trim();
+    const msg=el("form-message");msg.className="message";msg.textContent="";
+    if(!count()){msg.textContent="Keranjang kosong. Silakan pilih menu terlebih dahulu.";show("checkout");return;}
+    if(name.length<2){msg.textContent="Nama pemesan wajib diisi minimal 2 karakter.";el("customer-name").focus();return;}
+    if(!pickup){msg.textContent="Silakan pilih metode pengambilan.";el("pickup").focus();return;}
+    const orderTotal=money(total());
+    el("success-message").textContent="Pesanan simulasi atas nama "+name+" berhasil dicatat. Total "+orderTotal+". Metode: "+pickup+"."+(note?" Catatan: "+note+".":"");
+    cart={};el("customer-name").value="";el("pickup").value="";el("order-note").value="";
+    refresh();show("success");
+  });
+  el("new-order").addEventListener("click",()=>{show("catalog");});
+  renderMenu();refresh();
+})();
+</script>
+</body>
+</html>
